@@ -2,21 +2,20 @@ import Link from 'next/link';
 
 export default function HomePage() {
   const currentFocus = [
-    'STM32 Development',
-    'ESP32 Development',
-    'Raspberry Pi',
-    'Embedded C/C++',
-    'Edge AI',
-    'Computer Vision',
-    'Industrial Protocols',
-    'Linux Systems',
+    'STM32 / ESP32, Embedded C/C++',
+    'CAN, UART, SPI, I2C, BLE',
+    'BLDC + FOC motor control',
+    'TPMS and automotive sensors',
+    'FreeRTOS',
+    'hardware bring-up, scope debugging',
+    'Industry 4.0 / IoT',
   ];
 
   const currentInterests = [
-    'Edge Computing',
-    'Embedded Electronics',
-    'Yocto Project',
-    'Linux',
+    'motor control',
+    'manufacturing simulation',
+    'learning japanese, slowly',
+    'bikes',
   ];
 
   return (
@@ -58,13 +57,31 @@ export default function HomePage() {
 
       <hr />
 
+      {/* Lately */}
+      <section className="space-y-3">
+        <h2 className="text-sm font-bold font-mono text-neutral-900 uppercase tracking-wide">
+          # Lately
+        </h2>
+        <p className="text-sm text-neutral-700 leading-relaxed font-mono">
+          building one small electronics thing a day, day 1 to day 100.
+          so far: a can decoder, an electronics lab in the browser, bldc foc,
+          can bus-off, and a buck converter. all live, links on the projects page.
+        </p>
+        <div className="text-sm font-mono flex gap-4">
+          <Link href="/projects" className="underline text-neutral-500 hover:text-neutral-900">[projects]</Link>
+          <a href="https://omkarnisal.github.io/Embedded-Projects/casual-sunday-ride/" target="_blank" rel="noreferrer" className="underline text-neutral-500 hover:text-neutral-900">[casual sunday ride]</a>
+        </div>
+      </section>
+
+      <hr />
+
       {/* Currently Building */}
       <section className="space-y-3">
         <h2 className="text-sm font-bold font-mono text-neutral-900 uppercase tracking-wide">
           # Currently Building
         </h2>
         <p className="text-sm text-neutral-500 leading-relaxed font-mono">
-          Active tools and hardware focus logs at Spaco Technologies:
+          day job stuff, mostly:
         </p>
         <ul className="list-disc pl-5 text-sm text-neutral-700 space-y-1.5 font-mono">
           {currentFocus.map((focus) => (

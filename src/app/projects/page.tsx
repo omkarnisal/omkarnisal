@@ -1,144 +1,137 @@
 import React from 'react';
 
+// dec 2026: one small electronics thing a day. live links, no fluff.
+const daily = [
+  { day: 'day 5', date: '28 dec', name: 'buck converter sim', note: '12v down to 5v. double the load, pi loop pulls it back.', live: 'https://omkarnisal.github.io/Embedded-Projects/day05-buck-converter-sim/' },
+  { day: 'day 4', date: '27 dec', name: 'can error handling sim', note: 'a node keeps failing frames till the bus kicks it off. then it earns its way back.', live: 'https://omkarnisal.github.io/Embedded-Projects/day04-can-error-sim/' },
+  { day: 'day 3', date: '26 dec', name: 'bldc foc sim', note: 'drop a load on the motor, watch it fight to hold 3000 rpm.', live: 'https://omkarnisal.github.io/Embedded-Projects/day03-bldc-foc-sim/' },
+  { day: 'day 2', date: '25 dec', name: 'electronics lab', note: 'breadboard in the browser. add a component, wire it, code the mcu.', live: 'https://omkarnisal.github.io/Embedded-Projects/day02-electronics-lab/' },
+  { day: 'day 1', date: '25 dec', name: 'can decoder sim', note: 'raw hex frames in, rpm / speed / temp / tyre pressure out. one tyre is low, it notices.', live: 'https://omkarnisal.github.io/Embedded-Projects/day01-can-decoder-sim/dashboard.html' },
+];
+
+const other = [
+  { name: 'casual sunday ride', note: 'anime open-world bike game in the browser. town, beach, ghat, snow, moon. 2 player by room code.', live: 'https://omkarnisal.github.io/Embedded-Projects/casual-sunday-ride/', code: 'https://github.com/omkarnisal/Embedded-Projects/tree/main/casual-sunday-ride' },
+  { name: 'shop floor digital twin', note: 'design a part, run it through cutting / welding / paint / assembly / qc. find the bottleneck.', live: '', code: 'https://github.com/omkarnisal/Manufacuring-Sim-Projects' },
+  { name: 'embedded-projects (repo)', note: 'all the daily builds live here.', live: 'https://omkarnisal.github.io/Embedded-Projects/', code: 'https://github.com/omkarnisal/Embedded-Projects' },
+];
+
 interface Project {
   title: string;
   category: 'Research' | 'Professional' | 'Personal';
   overview: string;
   technologies: string[];
-  learnings: string[];
-  status: 'Planning' | 'Building' | 'Testing' | 'Completed';
+  status: string;
   github?: string;
-  telemetryRef: string;
 }
 
 const projects: Project[] = [
   {
     title: 'Automatic Traffic Violation Detection System',
     category: 'Research',
-    overview: 'Real-time vehicle detection and tracking using Ultralytics YOLO models. Implemented custom OpenCV pipelines for lane breaches and signal violations, optimizing local inference latency.',
-    technologies: ['Python', 'YOLO (Ultralytics)', 'OpenCV', 'Image & Video Processing'],
-    learnings: ['Engineered frame-level bounding check math', 'Optimized multi-threaded frame queue ingestion', 'Secured peer-reviewed research publication'],
+    overview: 'Vehicle detection and tracking with YOLO, OpenCV pipelines for lane and signal violations.',
+    technologies: ['Python', 'YOLO', 'OpenCV'],
     status: 'Completed',
-    github: 'https://github.com/omkarnisal',
-    telemetryRef: 'CV_VIOLATION_DETECTOR_X1'
+    github: 'https://github.com/omkarnisal/Custom-Real-time-object-detection',
   },
   {
-    title: 'Control Systems & Simulation Engineering',
+    title: 'Control Systems & Simulation',
     category: 'Professional',
-    overview: 'Developed simulation models and verified control systems algorithms. Supported software-in-the-loop validation, modeling system dynamics, and running test diagnostics.',
-    technologies: ['C++', 'MATLAB', 'Simulink', 'Embedded Systems', 'Control Systems', 'AWS'],
-    learnings: ['Designed and validated mathematical models for physical system dynamics', 'Constructed test pipelines to simulate hardware controls under varying parameters', 'Analyzed diagnostic logs and optimized performance metrics'],
+    overview: 'Simulation models and control algorithm checks, software-in-the-loop style validation.',
+    technologies: ['C++', 'MATLAB', 'Embedded Systems'],
     status: 'Completed',
-    telemetryRef: 'TCS_CONTROL_SIM_P3'
   },
   {
-    title: 'B2B Lead Score Predictor & Funnel Analyzer',
+    title: 'B2B Lead Score Predictor',
     category: 'Professional',
-    overview: 'Built analytics tools during internship at 8 Miles Solution to filter, enrich, and segment lead datasets up to 50k+ records. Implemented multi-stage classification scoring.',
-    technologies: ['Python', 'SQL', 'Scikit-learn', 'MySQL', 'Web Scraping', 'Tableau'],
-    learnings: ['Engineered conversion features from incomplete scraping logs', 'Improved sales follow-up efficiency by ~20-30%', 'Created robust reporting dashboards'],
+    overview: 'Internship work at 8 Miles Solution. Lead datasets up to 50k records, scoring and funnel analysis.',
+    technologies: ['Python', 'SQL', 'Scikit-learn', 'Tableau'],
     status: 'Completed',
-    telemetryRef: 'EMS_LEAD_CLASSIFIER_V2'
   },
   {
-    title: 'ESP32 Real-Time Sensor Telemetry Node',
+    title: 'ESP32 Sensor Telemetry Node',
     category: 'Personal',
-    overview: 'Developing a low-energy sensor node using FreeRTOS on the ESP32. Utilizes custom sleep configurations to gather and transmit environment metrics over MQTT.',
-    technologies: ['ESP32', 'FreeRTOS', 'Embedded C', 'MQTT', 'I2C/SPI Sensor Drivers'],
-    learnings: ['Configured low-power sleep schedules to extend life cycles', 'Tested connection buffering for weak WiFi fields', 'Programmed hardware interrupts'],
+    overview: 'FreeRTOS on ESP32, sleep configs, sensor data over MQTT.',
+    technologies: ['ESP32', 'FreeRTOS', 'Embedded C', 'MQTT'],
     status: 'Building',
-    github: 'https://github.com/omkarnisal',
-    telemetryRef: 'LAB_ESP32_TELEMETRY'
   },
   {
-    title: 'STM32 Hardware Bus Controller',
+    title: 'STM32 Bus Controller',
     category: 'Personal',
-    overview: 'Creating driver modules for SPI, I2C, and CAN networks on STM32 microcontrollers. Focuses on low-latency interrupt handlers and bare-metal registers control.',
-    technologies: ['STM32 (Cortex-M4)', 'Embedded C', 'Keil uVision', 'CAN / SPI / I2C Bus'],
-    learnings: ['Debugged bus clock timing offsets', 'Programmed DMA transfers to free CPU load', 'Built direct hardware register map APIs'],
+    overview: 'SPI / I2C / CAN driver modules on STM32, interrupt handlers, DMA.',
+    technologies: ['STM32', 'Embedded C', 'CAN / SPI / I2C'],
     status: 'Testing',
-    github: 'https://github.com/omkarnisal',
-    telemetryRef: 'LAB_STM32_CONTROLLER'
   },
-  {
-    title: 'Football Finance Data Engine & Predictor',
-    category: 'Personal',
-    overview: 'Designing an analytics pipeline parsing club performance logs alongside financial telemetry. Includes predicting league placement using ML models.',
-    technologies: ['Python', 'Pandas', 'Plotly', 'ML Classification', 'Web Scraping'],
-    learnings: ['Gathering disparate financial datasets from web endpoints', 'Correlating performance statistics with wage spending metrics', 'Interactive dashboard layouts'],
-    status: 'Planning',
-    github: 'https://github.com/omkarnisal',
-    telemetryRef: 'FOOTBALL_FINANCE_M1'
-  }
 ];
 
 export default function ProjectsPage() {
-  const categories: Project['category'][] = ['Research', 'Professional', 'Personal'];
-
   return (
     <div className="space-y-8 py-4 max-w-xl">
       <section className="space-y-2">
-        <h1 className="text-xl font-bold tracking-tight text-neutral-900 font-mono">
-          Projects Directory
-        </h1>
+        <h1 className="text-xl font-bold tracking-tight text-neutral-900 font-mono">Projects</h1>
         <p className="text-sm text-neutral-500 font-mono">
-          Index of corporate edge deployments, research models, and bare-metal controllers:
+          stuff i built. most of it runs in the browser, just open it.
         </p>
       </section>
 
-      {categories.map((cat) => {
-        const catProjects = projects.filter((p) => p.category === cat);
-        return (
-          <div key={cat} className="space-y-6">
-            <hr />
-            <h2 className="text-sm font-bold font-mono text-neutral-900 uppercase tracking-wider">
-              ## {cat} Projects
-            </h2>
-
-            <div className="space-y-6 font-mono text-sm">
-              {catProjects.map((project) => (
-                <div key={project.title} className="space-y-2">
-                  <div className="flex flex-col md:flex-row md:justify-between md:items-baseline border-b border-neutral-100 pb-1 font-mono">
-                    <span className="font-bold text-neutral-800">{project.title}</span>
-                    <span className="text-neutral-500 font-normal shrink-0">[{project.status}]</span>
-                  </div>
-
-                  <div className="text-xs text-neutral-400 uppercase tracking-widest font-mono">
-                    REF: {project.telemetryRef}
-                  </div>
-
-                  <p className="text-neutral-700 font-sans text-sm leading-relaxed pt-1">
-                    {project.overview}
-                  </p>
-
-                  <div className="pt-2 space-y-2">
-                    <div>
-                      <span className="text-xs text-neutral-400 uppercase block font-mono">STACK:</span>
-                      <span className="text-neutral-600 block text-xs font-mono">{project.technologies.join(' // ')}</span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-neutral-400 uppercase block font-mono">KEY CHALLENGES:</span>
-                      <ul className="list-disc pl-4 text-neutral-600 font-sans text-xs space-y-1 pt-0.5">
-                        {project.learnings.map((l, i) => (
-                          <li key={i}>{l}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {project.github && (
-                    <div className="pt-2 font-mono text-xs">
-                      <a href={project.github} className="underline text-neutral-800 hover:text-neutral-500" target="_blank" rel="noreferrer">
-                        [view_on_github]
-                      </a>
-                    </div>
-                  )}
-                </div>
-              ))}
+      <section className="space-y-3">
+        <hr />
+        <h2 className="text-sm font-bold font-mono text-neutral-900 uppercase tracking-wider">
+          ## building in public, dec 2026
+        </h2>
+        <p className="text-sm text-neutral-500 font-mono">
+          day 1 to day 100. one small electronics project a day, pushed to github.
+        </p>
+        <div className="font-mono text-sm space-y-3">
+          {daily.map((p) => (
+            <div key={p.day} className="border-b border-neutral-100 pb-2">
+              <div className="flex flex-wrap gap-x-3 items-baseline">
+                <span className="text-neutral-400 text-xs w-16 shrink-0">{p.date}</span>
+                <a href={p.live} target="_blank" rel="noreferrer" className="font-bold text-neutral-800 underline hover:text-neutral-500">
+                  {p.day}: {p.name}
+                </a>
+              </div>
+              <p className="text-neutral-600 text-sm pl-16 pt-0.5">{p.note}</p>
             </div>
-          </div>
-        );
-      })}
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <hr />
+        <h2 className="text-sm font-bold font-mono text-neutral-900 uppercase tracking-wider">## other stuff</h2>
+        <div className="font-mono text-sm space-y-3">
+          {other.map((p) => (
+            <div key={p.name} className="border-b border-neutral-100 pb-2">
+              <span className="font-bold text-neutral-800">{p.name}</span>
+              <p className="text-neutral-600 text-sm pt-0.5">{p.note}</p>
+              <div className="text-xs pt-1 flex gap-3">
+                {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="underline hover:text-neutral-500">[open]</a>}
+                {p.code && <a href={p.code} target="_blank" rel="noreferrer" className="underline hover:text-neutral-500">[code]</a>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <hr />
+        <h2 className="text-sm font-bold font-mono text-neutral-900 uppercase tracking-wider">## older work</h2>
+        <div className="space-y-5 font-mono text-sm">
+          {projects.map((project) => (
+            <div key={project.title} className="space-y-1">
+              <div className="flex flex-wrap justify-between items-baseline border-b border-neutral-100 pb-1">
+                <span className="font-bold text-neutral-800">{project.title}</span>
+                <span className="text-neutral-400 text-xs">{project.category.toLowerCase()} / {project.status.toLowerCase()}</span>
+              </div>
+              <p className="text-neutral-600 text-sm">{project.overview}</p>
+              <p className="text-neutral-400 text-xs">{project.technologies.join(' // ')}</p>
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noreferrer" className="text-xs underline hover:text-neutral-500">[github]</a>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
