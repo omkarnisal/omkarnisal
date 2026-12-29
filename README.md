@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hi, I'm Omkar 👋
 
-## Getting Started
+Automotive electronics & embedded systems engineer from India.
+I build firmware, motor control, sensors and Industry 4.0 systems —
+and right now I'm building in public: one small electronics project a day.
 
-First, run the development server:
+[![X](https://img.shields.io/badge/X-@gerr8rd-black?logo=x)](https://x.com/gerr8rd)
+[![Embedded Projects](https://img.shields.io/badge/Embedded--Projects-live-2ea44f)](https://omkarnisal.github.io/Embedded-Projects/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🔧 What I work with
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`Embedded C/C++` · `STM32` · `ESP32` · `FreeRTOS` · `CAN / UART / SPI / I2C / BLE`
+`BLDC + FOC motor control` · `TPMS + RF telemetry` · `automotive sensors`
+`hardware bring-up & debugging` · `MATLAB` · `Python` · `Industry 4.0 / IoT`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📅 Building in public — daily projects
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All in **[Embedded-Projects](https://github.com/omkarnisal/Embedded-Projects)**, each with a live page:
 
-## Learn More
+| Day | Project | What it does | Live |
+|---|---|---|---|
+| 1 | CAN Decoder Sim | Raw car CAN frames → RPM, speed, gear, coolant, battery, tyre pressures. One tyre is low — it notices. | [▶ play](https://omkarnisal.github.io/Embedded-Projects/day01-can-decoder-sim/dashboard.html) |
+| 2 | Electronics Lab | A full electronics bench in the browser — drag components, wire them, code the microcontroller in Arduino-style C++. Add any part and it configures itself. | [▶ play](https://omkarnisal.github.io/Embedded-Projects/day02-electronics-lab/) |
+| 3 | BLDC FOC Sim | Field-oriented control of a BLDC motor. Drop a load on it and watch the PI loops fight to hold 3000 rpm. | [▶ play](https://omkarnisal.github.io/Embedded-Projects/day03-bldc-foc-sim/) |
+| 4 | CAN Error Handling Sim | A node keeps failing frames until the bus kicks it off (bus-off), then it has to earn its way back. | [▶ play](https://omkarnisal.github.io/Embedded-Projects/day04-can-error-sim/) |
+| 5 | Buck Converter Sim | 12 V → 5 V like every ECU does it. Double the load and watch the PI loop pull the voltage back. | [▶ play](https://omkarnisal.github.io/Embedded-Projects/day05-buck-converter-sim/) |
 
-To learn more about Next.js, take a look at the following resources:
+## 🏭 Manufacturing simulation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**[Manufacuring-Sim-Projects](https://github.com/omkarnisal/Manufacuring-Sim-Projects)** —
+shop-floor digital twin: design any part, run it through cutting → welding →
+painting → assembly → QC in animated 3D, and find the bottleneck before it finds you.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🏍️ Casual Sunday Ride
 
-## Deploy on Vercel
+**[Play it](https://omkarnisal.github.io/Embedded-Projects/casual-sunday-ride/)** —
+an anime-style open-world bike game in the browser: town, beach, ghat,
+hill-station camp, snow, airport, F1 portal and a Moon ride. Bikes and cars
+all unlocked, garage customisation, missions, and 2-player multiplayer by room code.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📌 More
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Custom real-time object detection](https://github.com/omkarnisal/Custom-Real-time-object-detection) — YOLOv8 harmful-object detection with live alerts
+- Daily updates on X: [@gerr8rd](https://x.com/gerr8rd)
+
+---
+
+<sub>This repo also hosts my website (Next.js — `npm run dev` to run it locally).</sub>
